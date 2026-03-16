@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathilde Baille — Conseil Immobilier | Var, Provence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --pierre: #E8E0D4;
+    --pierre-dark: #C9BFAF;
+    --terre: #8B6F4E;
+    --terre-light: #A88B6E;
+    --or: #C9A96E;
+    --or-light: #E2C98A;
+    --lavande: #7B6FA0;
+    --lavande-light: #A09BC5;
+    --encre: #1A1612;
+    --encre-soft: #3D342B;
+    --blanc: #FAF7F3;
+    --blanc-off: #F3EDE4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--blanc);
+    color: var(--encre);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .serif { font-family: 'Cormorant Garamond', serif; }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: transparent;
+    transition: background 0.5s, box-shadow 0.5s;
+  }
+  nav.scrolled {
+    background: rgba(250,247,243,0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(139,111,78,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--encre);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--or); }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--encre);
+    text-decoration: none;
+    border-bottom: 1px solid var(--or);
+    padding-bottom: 2px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .nav-cta:hover { color: var(--or); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 5rem 5rem 6rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 2.5rem;
+    height: 1px;
+    background: var(--or);
+    display: block;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 5.5vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--encre);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--or);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--encre-soft);
+    max-width: 38ch;
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--encre);
+    color: var(--blanc);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 1.1rem 2.5rem;
+    transition: background 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--or);
+    transform: translateX(-101%);
+    transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+    z-index: 0;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-ghost {
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--encre-soft);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--or); }
+  .btn-ghost svg { transition: transform 0.3s; }
+  .btn-ghost:hover svg { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img-wrap {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.3s forwards;
+  }
+  /* PLACEHOLDER IMAGE — remplacez src par votre vraie photo de Mathilde */
+  .hero-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: sepia(10%) saturate(90%);
+  }
+  .hero-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--blanc) 0%, transparent 25%),
+                linear-gradient(to top, rgba(26,22,18,0.3) 0%, transparent 40%);
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    background: var(--or);
+    color: var(--encre);
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    z-index: 3;
+    animation: rotateBadge 20s linear infinite;
+  }
+  @keyframes rotateBadge {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .hero-badge-inner {
+    animation: rotateBadge 20s linear infinite reverse;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-badge-inner strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    display: block;
+    line-height: 1;
+  }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pierre-dark);
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--or), transparent);
+    animation: scrollDown 2s ease-in-out infinite;
+  }
+  @keyframes scrollDown {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.5); opacity: 0.4; }
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--encre);
+    padding: 2.5rem 6rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    position: relative;
+  }
+  .stats-bar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--or), transparent);
+  }
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .stat-item.visible { opacity: 1; transform: translateY(0); }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--or);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pierre-dark);
+    font-weight: 300;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 8rem 6rem; }
+  .section-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--or);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--or); }
+
+  /* ── DIFFÉRENCE SECTION ── */
+  .diff-section {
+    background: var(--blanc-off);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .diff-img-col { position: relative; }
+  .diff-img-frame {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+  }
+  /* PLACEHOLDER — photo ambiance Var/Provence ou Mathilde en action */
+  .diff-img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(8%) saturate(95%);
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .diff-img-frame:hover img { transform: scale(1.04); }
+  .diff-img-deco {
+    position: absolute;
+    bottom: -2rem;
+    right: -2rem;
+    width: 60%;
+    height: 60%;
+    border: 2px solid var(--or);
+    z-index: -1;
+    opacity: 0.4;
+  }
+  .diff-img-tag {
+    position: absolute;
+    top: 2rem;
+    left: -1.5rem;
+    background: var(--or);
+    color: var(--encre);
+    padding: 1rem 1.5rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+  }
+
+  .diff-content {}
+  .diff-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+  .pillar {
+    padding: 1.5rem;
+    border: 1px solid var(--pierre-dark);
+    position: relative;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .pillar:hover {
+    border-color: var(--or);
+    background: white;
+  }
+  .pillar-pct {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: var(--or);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .pillar-label {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--encre-soft);
+  }
+
+  .diff-body {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--encre-soft);
+    max-width: 55ch;
+  }
+
+  /* ── AUDIT SECTION ── */
+  .audit-section {
+    background: var(--encre);
+    color: var(--blanc);
+    position: relative;
+    overflow: hidden;
+  }
+  .audit-section::before {
+    content: 'AUDIT';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30vw;
+    font-weight: 300;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(255,255,255,0.02);
+    white-space: nowrap;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .audit-inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+  .audit-left .section-eyebrow { color: var(--or); }
+  .audit-left .section-title { color: var(--blanc); }
+  .audit-subtitle {
+    color: var(--pierre-dark);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+  .audit-cta-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .audit-free-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--or);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .audit-free-tag::before {
+    content: '✦';
+  }
+
+  .audit-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .audit-step {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .audit-step.visible { opacity: 1; transform: translateX(0); }
+  .audit-step:last-child { border-bottom: none; }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--or);
+    opacity: 0.6;
+    line-height: 1;
+  }
+  .step-content h4 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--blanc);
+    margin-bottom: 0.4rem;
+  }
+  .step-content p {
+    font-size: 0.82rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--pierre-dark);
+  }
+
+  /* ── TRUST SECTION ── */
+  .trust-section {
+    background: var(--blanc);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .trust-img-mosaic {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1rem;
+  }
+  /* PLACEHOLDERS — photos de propriétés du Var / paysages Provence */
+  .mosaic-img {
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+  .mosaic-img:first-child {
+    grid-column: span 2;
+    aspect-ratio: 16/7;
+  }
+  .mosaic-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(8%) saturate(90%);
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .mosaic-img:hover img { transform: scale(1.05); }
+
+  .trust-content {}
+  .trust-story {
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--encre-soft);
+    margin-bottom: 2.5rem;
+  }
+  .trust-quote {
+    border-left: 2px solid var(--or);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+  }
+  .trust-quote blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--encre);
+    margin-bottom: 0.75rem;
+  }
+  .trust-quote cite {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--or);
+    font-style: normal;
+  }
+  .trust-credentials {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .credential {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--encre-soft);
+  }
+  .credential-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--or);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  /* ── WHY NOW SECTION ── */
+  .why-section {
+    background: linear-gradient(135deg, var(--pierre) 0%, var(--blanc-off) 100%);
+    text-align: center;
+  }
+  .why-inner {
+    max-width: 750px;
+    margin: 0 auto;
+  }
+  .why-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--encre);
+    margin: 2rem 0 3rem;
+  }
+  .why-points {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin: 3rem 0;
+    text-align: left;
+  }
+  .why-point {
+    padding: 2rem;
+    background: white;
+    border-bottom: 2px solid var(--or);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .why-point:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(139,111,78,0.15);
+  }
+  .why-point-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .why-point h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+    color: var(--encre);
+  }
+  .why-point p {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--encre-soft);
+  }
+
+  /* ── RISK SECTION ── */
+  .risk-section {
+    background: var(--encre);
+    color: var(--blanc);
+    padding: 6rem;
+  }
+  .risk-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .risk-content .section-title { color: var(--blanc); }
+  .risk-content .section-title em { color: var(--or); }
+  .risk-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .risk-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--pierre-dark);
+  }
+  .risk-list li::before {
+    content: '—';
+    color: var(--or);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .risk-cta-box {
+    background: var(--or);
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .risk-cta-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -30%;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 40px solid rgba(255,255,255,0.15);
+    pointer-events: none;
+  }
+  .risk-cta-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--encre);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .risk-cta-box p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--encre-soft);
+    margin-bottom: 2.5rem;
+  }
+  .btn-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--encre);
+    color: var(--blanc);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 1.1rem 2.5rem;
+    transition: background 0.3s;
+    align-self: flex-start;
+  }
+  .btn-dark:hover { background: var(--encre-soft); }
+
+  /* ── TESTIMONIALS ── */
+  .testi-section {
+    background: var(--blanc-off);
+    padding: 8rem 6rem;
+  }
+  .testi-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+  }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .testi-card {
+    background: white;
+    padding: 2.5rem;
+    border-top: 2px solid var(--or);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .testi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(139,111,78,0.12);
+  }
+  .testi-stars {
+    color: var(--or);
+    letter-spacing: 0.2em;
+    font-size: 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+  .testi-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--encre);
+    margin-bottom: 1.5rem;
+  }
+  .testi-author {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--terre);
+  }
+  .testi-location {
+    font-size: 0.72rem;
+    color: var(--pierre-dark);
+    margin-top: 0.2rem;
+  }
+
+  /* ── PARTNERS ── */
+  .partners-bar {
+    padding: 3.5rem 6rem;
+    background: var(--pierre);
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    overflow: hidden;
+  }
+  .partners-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terre);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .partners-list {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    animation: marquee 20s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .partner-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--terre);
+    white-space: nowrap;
+    opacity: 0.7;
+  }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    padding: 10rem 6rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,169,110,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .final-cta .section-eyebrow { justify-content: center; }
+  .final-cta .section-eyebrow::before { display: none; }
+  .final-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    max-width: 14ch;
+    margin: 0 auto 2rem;
+  }
+  .final-title em { font-style: italic; color: var(--or); }
+  .final-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--encre-soft);
+    max-width: 50ch;
+    margin: 0 auto 3.5rem;
+    line-height: 1.7;
+  }
+  .final-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .final-note {
+    font-size: 0.75rem;
+    color: var(--pierre-dark);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--encre);
+    color: var(--pierre-dark);
+    padding: 3rem 6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--blanc);
+  }
+  .footer-logo span { color: var(--or); }
+  .footer-info {
+    text-align: center;
+    font-size: 0.75rem;
+    line-height: 1.8;
+  }
+  .footer-contact {
+    text-align: right;
+    font-size: 0.78rem;
+    line-height: 1.8;
+  }
+  .footer-contact a {
+    color: var(--or);
+    text-decoration: none;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav { padding: 1.2rem 2.5rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 8rem 2.5rem 4rem; }
+    .hero-right { height: 55vw; }
+    .stats-bar { padding: 2rem 2.5rem; grid-template-columns: repeat(2,1fr); gap: 1.5rem; }
+    section { padding: 5rem 2.5rem; }
+    .diff-section, .trust-section, .risk-inner, .audit-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .why-points, .testi-grid { grid-template-columns: 1fr; }
+    .diff-pillars { grid-template-columns: repeat(3,1fr); }
+    .partners-bar { padding: 2rem 2.5rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .footer-contact { text-align: center; }
+    .final-cta { padding: 6rem 2.5rem; }
+    .risk-section { padding: 5rem 2.5rem; }
+    .testi-section { padding: 5rem 2.5rem; }
+    .scroll-hint { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .hero-title { font-size: 2.8rem; }
+    .diff-pillars { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+    .trust-credentials { flex-direction: column; }
+    .testi-header { flex-direction: column; gap: 1rem; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Mathilde <span>Baille</span></a>
+  <a href="#audit" class="nav-cta">
+    Audit gratuit
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Conseil Immobilier — Var, Provence</div>
+    <h1 class="hero-title">
+      Vendre bien,<br>
+      c'est d'abord<br>
+      vous <em>écouter</em>.
+    </h1>
+    <p class="hero-subtitle">
+      Vendre une maison n'est pas qu'une transaction. C'est une étape de vie. Mathilde Baille vous accompagne avec l'exigence d'une ancienne clerc de notaire et la chaleur d'une partenaire engagée.
+    </p>
+    <div class="hero-actions">
+      <a href="#audit" class="btn-primary">
+        <span>Réserver mon audit gratuit</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M8 2l6 6-6 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#methode" class="btn-ghost">
+        Découvrir la méthode
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <!--
+        ╔══════════════════════════════════════════════════════╗
+        ║  IMAGE HERO — Photo portrait de Mathilde Baille      ║
+        ║  Recommandé : format portrait, fond naturel/provence  ║
+        ║  Remplacez le src par le chemin de votre photo        ║
+        ╚══════════════════════════════════════════════════════╝
+      -->
+      <img
+        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=80"
+        alt="Mathilde Baille, conseillère immobilière dans le Var"
+      >
+      <div class="hero-img-overlay"></div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-inner">
+        <strong>10+</strong>
+        ans notariat
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Explorer
+  </div>
+</section>
+
+<!-- ── STATS BAR ── -->
+<div class="stats-bar">
+  <div class="stat-item" data-reveal>
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Sur-mesure client</div>
+  </div>
+  <div class="stat-item" data-reveal style="transition-delay:0.1s">
+    <div class="stat-num">0€</div>
+    <div class="stat-label">Audit — sans engagement</div>
+  </div>
+  <div class="stat-item" data-reveal style="transition-delay:0.2s">
+    <div class="stat-num">Var 83</div>
+    <div class="stat-label">Territoire d'expertise</div>
+  </div>
+  <div class="stat-item" data-reveal style="transition-delay:0.3s">
+    <div class="stat-num">3/3</div>
+    <div class="stat-label">Axes : Client · Bien · Juridique</div>
+  </div>
+</div>
+
+<!-- ── SECTION DIFFÉRENCE ── -->
+<section class="diff-section" id="methode">
+  <div class="diff-img-col reveal">
+    <div class="diff-img-frame">
+      <!--
+        ╔══════════════════════════════════════════════════════════╗
+        ║  IMAGE AMBIANCE — Photo de maison provençale / paysage   ║
+        ║  Var : bastide, mas, vue mer ou collines                  ║
+        ║  Format portrait recommandé (ratio 4/5)                   ║
+        ╚══════════════════════════════════════════════════════════╝
+      -->
+      <img
+        src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80"
+        alt="Propriété dans le Var"
+      >
+      <div class="diff-img-tag">Provence · Var 83</div>
+    </div>
+    <div class="diff-img-deco"></div>
+  </div>
+
+  <div class="diff-content">
+    <div class="section-eyebrow reveal">Ce qui change tout</div>
+    <h2 class="section-title reveal">Une approche que vous<br>n'avez pas encore <em>rencontrée</em>.</h2>
+
+    <div class="diff-pillars reveal">
+      <div class="pillar">
+        <div class="pillar-pct">50%</div>
+        <div class="pillar-label">Le client<br>& son projet de vie</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-pct">25%</div>
+        <div class="pillar-label">Le bien<br>& sa valorisation</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-pct">25%</div>
+        <div class="pillar-label">Le juridique<br>& la sécurisation</div>
+      </div>
+    </div>
+
+    <p class="diff-body reveal">
+      Là où la plupart des agents évaluent un bien, Mathilde évalue d'abord une situation. Son passé de clerc de notaire lui permet d'anticiper les points de friction juridiques avant qu'ils ne coûtent cher — en temps, en argent ou en sérénité.
+    </p>
+    <p class="diff-body reveal" style="margin-top:1rem">
+      Parce que vendre, c'est aussi savoir <em>à qui</em> déléguer sa confiance. Et ça, ça ne s'improvise pas.
+    </p>
+  </div>
+</section>
+
+<!-- ── SECTION AUDIT ── -->
+<section class="audit-section" id="audit">
+  <div class="audit-inner">
+    <div class="audit-left">
+      <div class="section-eyebrow">L'offre signature</div>
+      <h2 class="section-title" style="color:var(--blanc)">
+        L'Audit Immobilier Gratuit —<br>
+        <em style="color:var(--or)">une heure qui change tout.</em>
+      </h2>
+      <p class="audit-subtitle">
+        Ni estimation expéditive, ni prise de mandat déguisée. Un espace d'échange confidentiel, sans engagement, pour avancer avec clarté.
+      </p>
+      <div class="audit-cta-wrap">
+        <a href="#contact" class="btn-primary">
+          <span>Réserver maintenant — c'est gratuit</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M8 2l6 6-6 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="audit-free-tag">100% gratuit · Aucun engagement · Confidentiel</div>
+      </div>
+    </div>
+
+    <div class="audit-steps">
+      <div class="audit-step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h4>Votre projet & votre timing</h4>
+          <p>On démarre par vous : vos motivations, vos contraintes, votre rythme. Pas le bien — vous.</p>
+        </div>
+      </div>
+      <div class="audit-step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h4>Votre relation au bien</h4>
+          <p>Un bien vendu est souvent chargé d'histoire. Identifier ça évite bien des blocages.</p>
+        </div>
+      </div>
+      <div class="audit-step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h4>Points forts & points sensibles</h4>
+          <p>Analyse honnête des atouts et des points à anticiper — sans language commercial.</p>
+        </div>
+      </div>
+      <div class="audit-step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h4>Aspects juridiques & financiers</h4>
+          <p>Grâce à son expertise notariale, Mathilde repère les sujets à traiter avant la mise en vente.</p>
+        </div>
+      </div>
+      <div class="audit-step">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <h4>Premières pistes de valorisation</h4>
+          <p>Des recommandations concrètes — y compris avec des partenaires architectes d'intérieur si besoin.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION CONFIANCE ── -->
+<section class="trust-section">
+  <div class="trust-img-mosaic reveal">
+    <!--
+      ╔══════════════════════════════════════════════════════════╗
+      ║  MOSAÏQUE D'IMAGES — 3 photos au choix :                ║
+      ║  · Photo panoramique du Var / Côte d'Azur (grande)      ║
+      ║  · Mathilde en rendez-vous client                        ║
+      ║  · Détail d'une belle propriété varoise                  ║
+      ╚══════════════════════════════════════════════════════════╝
+    -->
+    <div class="mosaic-img">
+      <img src="https://images.unsplash.com/photo-1504275107627-0c2ba7a43dba?w=800&q=80" alt="Vue du Var, Provence">
+    </div>
+    <div class="mosaic-img">
+      <img src="https://images.unsplash.com/photo-1560440021-33f9b867899d?w=400&q=80" alt="Conseil immobilier">
+    </div>
+    <div class="mosaic-img">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80" alt="Propriété Provence">
+    </div>
+  </div>
+
+  <div class="trust-content">
+    <div class="section-eyebrow reveal">Pourquoi me faire confiance ?</div>
+    <h2 class="section-title reveal">10 ans dans le notariat.<br>Une reconversion <em>par conviction</em>.</h2>
+
+    <div class="trust-quote reveal">
+      <blockquote>
+        « J'ai vu, année après année, des propriétaires perdre du temps et de l'argent parce que personne ne les avait accompagnés sur les bons sujets au bon moment. »
+      </blockquote>
+      <cite>— Mathilde Baille</cite>
+    </div>
+
+    <p class="trust-story reveal">
+      Mathilde a elle-même acheté, vendu, et cherché des partenaires de confiance sans toujours les trouver. C'est pour répondre à ce besoin concret qu'elle a créé cette approche — et ses meilleurs apporteurs d'affaires sont aujourd'hui ses anciens clients.
+    </p>
+
+    <div class="trust-credentials reveal">
+      <div class="credential">
+        <div class="credential-icon">⚖️</div>
+        <span>Ancienne clerc de notaire · +10 ans</span>
+      </div>
+      <div class="credential">
+        <div class="credential-icon">🏡</div>
+        <span>Spécialiste Var & Provence</span>
+      </div>
+      <div class="credential">
+        <div class="credential-icon">🤝</div>
+        <span>Réseau partenaires : archi, notaires, banques</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── POURQUOI MAINTENANT ── -->
+<section class="why-section">
+  <div class="why-inner">
+    <div class="section-eyebrow reveal" style="justify-content:center">
+      <span>Pourquoi agir maintenant</span>
+    </div>
+    <h2 class="section-title reveal" style="text-align:center">
+      Pas d'engagement.<br>Juste <em>de la clarté</em>.
+    </h2>
+
+    <p class="why-big reveal">
+      « L'idée c'est de définir votre timing à vous — sans pression, sans urgence artificielle. Parce que la bonne décision est celle que vous prenez en connaissance de cause. »
+    </p>
+
+    <div class="why-points">
+      <div class="why-point reveal">
+        <div class="why-point-icon">🕰️</div>
+        <h4>Votre rythme, pas le nôtre</h4>
+        <p>L'audit sert à clarifier votre projet — vendre dans 3 mois ou dans 2 ans, on part de là.</p>
+      </div>
+      <div class="why-point reveal" style="transition-delay:0.1s">
+        <div class="why-point-icon">🔍</div>
+        <h4>Voir clair avant d'agir</h4>
+        <p>Anticiper un point juridique ou fiscal en amont, c'est éviter une mauvaise surprise en pleine négociation.</p>
+      </div>
+      <div class="why-point reveal" style="transition-delay:0.2s">
+        <div class="why-point-icon">🤲</div>
+        <h4>Partir en équipe</h4>
+        <p>Mathilde a besoin de vous. Vous avez besoin d'elle. Une vente réussie, ça se construit ensemble.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TÉMOIGNAGES ── -->
+<section class="testi-section">
+  <div class="testi-header">
+    <div>
+      <div class="section-eyebrow reveal">Ce qu'ils en disent</div>
+      <h2 class="section-title reveal" style="margin-bottom:0">Ils ont vendu avec <em>sérénité</em>.</h2>
+    </div>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        « Mathilde a identifié un problème de servitude que personne n'avait mentionné. Sans elle, on perdait l'acheteur à la dernière minute. »
+      </p>
+      <div class="testi-author">Sophie & Marc L.</div>
+      <div class="testi-location">Toulon — Maison de 180 m²</div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:0.1s">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        « Ce que j'ai apprécié, c'est qu'elle ne nous a jamais mis de pression. Elle a respecté notre rythme et la vente s'est faite au bon moment. »
+      </p>
+      <div class="testi-author">Jean-Pierre V.</div>
+      <div class="testi-location">Draguignan — Villa provençale</div>
+    </div>
+    <div class="testi-card reveal" style="transition-delay:0.2s">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">
+        « L'audit gratuit m'a pris une heure et m'a évité six mois d'erreurs. Elle sait écouter et poser les vraies questions. »
+      </p>
+      <div class="testi-author">Isabelle D.</div>
+      <div class="testi-location">Fréjus — Appartement vue mer</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PARTENAIRES ── -->
+<div class="partners-bar">
+  <div class="partners-label">Partenaires de confiance</div>
+  <div class="partners-list" aria-hidden="true">
+    <div class="partner-item">Architectes d'intérieur</div>
+    <div class="partner-item">·</div>
+    <div class="partner-item">Notaires partenaires</div>
+    <div class="partner-item">·</div>
+    <div class="partner-item">Diagnostiqueurs certifiés</div>
+    <div class="partner-item">·</div>
+    <div class="partner-item">Courtiers en financement</div>
+    <div class="partner-item">·</div>
+    <div class="partner-item">Home-stagers</div>
+    <div class="partner-item">·</div>
+    <div class="partner-item">Architectes d'intérieur</div>
+    <div class="partner-item">·</div>
+    <div class="partner-item">Notaires partenaires</div>
+    <div class="partner-item">·</div>
+    <div class="partner-item">Diagnostiqueurs certifiés</div>
+    <div class="partner-item">·</div>
+    <div class="partner-item">Courtiers en financement</div>
+    <div class="partner-item">·</div>
+    <div class="partner-item">Home-stagers</div>
+  </div>
+</div>
+
+<!-- ── RISQUE / ENJEUX ── -->
+<section class="risk-section">
+  <div class="risk-inner">
+    <div class="risk-content">
+      <div class="section-eyebrow" style="color:var(--or)">Ce qu'on risque à ne rien faire</div>
+      <h2 class="section-title" style="color:var(--blanc)">
+        Les vrais coûts d'une vente<br>
+        <em>mal accompagnée</em>.
+      </h2>
+      <ul class="risk-list">
+        <li>Ne pas vendre, ou vendre dans la frustration après de longs mois d'attente</li>
+        <li>Rater un point juridique avant la négociation et perdre l'acheteur ou devoir baisser le prix in extremis</li>
+        <li>Mettre son bien sur le marché trop tôt — ou trop tard — sans avoir préparé le terrain</li>
+        <li>Confier sa vente à un « ouvreur de portes » qui n'a aucune vision globale de la situation</li>
+        <li>Perdre de l'argent, du temps, et la sérénité que mérite cette étape de vie</li>
+      </ul>
+    </div>
+
+    <div class="risk-cta-box" id="contact">
+      <h3>Prenez une heure.<br>Gagnez en clarté.</h3>
+      <p>
+        L'audit immobilier gratuit est un espace d'échange confidentiel, sans engagement. À l'issue de cette heure, vous repartez avec une vision claire — que vous décidiez de continuer avec Mathilde ou non.
+      </p>
+      <a href="mailto:mathilde.baille@exemple.com" class="btn-dark">
+        Réserver mon audit gratuit
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M8 2l6 6-6 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="final-cta">
+  <div class="section-eyebrow reveal" style="justify-content:center">
+    <span>La prochaine étape</span>
+  </div>
+  <h2 class="final-title reveal">
+    Votre vente mérite<br>
+    d'être <em>bien pensée</em>.
+  </h2>
+  <p class="final-sub reveal">
+    Une heure ensemble, gratuite et sans engagement. C'est suffisant pour voir si l'on peut construire quelque chose ensemble — à votre rythme, selon vos règles.
+  </p>
+  <div class="final-actions reveal">
+    <a href="mailto:mathilde.baille@exemple.com" class="btn-primary" style="font-size:0.85rem; padding:1.3rem 3rem">
+      <span>Réserver mon audit immobilier — gratuit</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8h12M8 2l6 6-6 6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="final-note">Aucun engagement · 100% confidentiel · Réponse sous 24h</div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">Mathilde <span>Baille</span></div>
+  <div class="footer-info">
+    Conseil Immobilier — Var & Provence<br>
+    <span style="font-size:0.7rem; opacity:0.5">© 2025 — Tous droits réservés</span>
+  </div>
+  <div class="footer-contact">
+    <!--
+      ╔══════════════════════════════════════╗
+      ║  Remplacez par les vraies coordonnées ║
+      ╚══════════════════════════════════════╝
+    -->
+    <a href="tel:+33600000000">+33 6 00 00 00 00</a><br>
+    <a href="mailto:mathilde.baille@exemple.com">mathilde.baille@exemple.com</a>
+  </div>
+</footer>
+
+<script>
+  // ── NAV scroll ──
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ── Intersection Observer for reveals ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .stat-item, .audit-step').forEach(el => {
+    observer.observe(el);
+  });
+
+  // ── Smooth anchor scroll ──
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', e => {
+      const target = document.querySelector(anchor.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
